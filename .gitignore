@@ -83,3 +83,6 @@ happy-workspaces/
 # Fork push credentials belong in ~/.config/happy-push (docs/fork-push-notifications.md)
 push.env
 *service-account*.json
+
+# Python bytecode
+__pycache__/
