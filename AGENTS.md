@@ -39,6 +39,17 @@ use an emulator. See
 `docs/phone-apk-ci.md`. A test APK is not a release; the release skill still
 governs EAS builds and OTA updates.
 
+## Laptop Happy server
+
+Ariel's phone talks to a self-hosted server on this laptop, run by the enabled
+systemd user unit `happy-server.service` (`happy server --port 3005 …`; the
+phone reaches it via `tailscale serve` on `:8443`). It starts at boot. If the
+phone says it cannot connect, check `systemctl --user status happy-server` and
+`curl http://127.0.0.1:3005/` first; `systemctl --user restart happy-server`
+fixes a stopped server, and the daemon and omp bridges reconnect on their own.
+Never start the server as an omp `bash` service: it dies when that omp exits
+(outages on 2026-10-06 and 2026-10-08).
+
 ## Sync To Main
 
 When the user says `sync to main` or `synt to main`, they mean:
