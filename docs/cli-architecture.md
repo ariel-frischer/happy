@@ -237,6 +237,10 @@ flowchart TD
 3. It starts a local **control server** for IPC.
 4. It keeps a map of tracked child sessions and updates daemon state on the server.
 
+### Provider usage
+
+When the optional `ai-usagebar` CLI is on the daemon's `PATH`, `src/daemon/providerUsage.ts` runs `ai-usagebar usage --json` every 5 minutes and publishes the weekly (7-day) percent for Claude, Codex, and OpenCode Go as `daemonState.providerUsage`. It writes only when a percent changes and stays silent when the CLI is missing. The app shows the freshest report from an online machine under the home header title (icon + percent; red at 90%), unless the connection status takes that line.
+
 ### Control server (local IPC)
 
 ```mermaid

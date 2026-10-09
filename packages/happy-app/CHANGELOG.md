@@ -6,6 +6,7 @@
 - **Projects** — Group by Project shows checkouts, with their chats as tabs.
 - **Paste a picture** — the + in the composer now asks Paste or Photo Library, so a screenshot goes straight in.
 - **Send stays put** — a long model name shortens instead of pushing the send button out of the composer.
+- **Weekly usage at a glance** — the home header shows how much of this week's Claude, Codex, and OpenCode quota you've used, read from `ai-usagebar` on your computer.
 - **Fixes** — chats open faster, history loads on scroll, Android prompts stay put.
 - Community Credits: [@f-liva](https://github.com/f-liva), [@chphch](https://github.com/chphch), [@a37836323](https://github.com/a37836323), [@suntaoathome](https://github.com/suntaoathome).
 

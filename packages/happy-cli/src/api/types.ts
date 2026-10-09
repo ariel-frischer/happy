@@ -164,6 +164,20 @@ export const MachineMetadataSchema = z.object({
 export type MachineMetadata = z.infer<typeof MachineMetadataSchema>
 
 /**
+ * Weekly plan quota per main provider, read from the optional `ai-usagebar` CLI.
+ */
+export const ProviderUsageSchema = z.object({
+  capturedAt: z.number(),
+  providers: z.array(z.object({
+    id: z.enum(['claude', 'codex', 'opencode']),
+    percent: z.number(),
+    resetsAt: z.number().nullable(),
+  })),
+})
+
+export type ProviderUsage = z.infer<typeof ProviderUsageSchema>
+
+/**
  * Daemon state - dynamic runtime information (frequently updated)
  */
 export const DaemonStateSchema = z.object({
@@ -179,7 +193,8 @@ export const DaemonStateSchema = z.object({
     z.union([
       z.enum(['mobile-app', 'cli', 'os-signal', 'unknown']),
       z.string() // Forward compatibility
-    ]).optional()
+    ]).optional(),
+  providerUsage: ProviderUsageSchema.optional(),
 })
 
 export type DaemonState = z.infer<typeof DaemonStateSchema>
