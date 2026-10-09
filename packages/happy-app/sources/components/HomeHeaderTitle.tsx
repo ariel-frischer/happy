@@ -6,6 +6,7 @@ import { useSocketStatus } from '@/sync/storage';
 import { t } from '@/text';
 import { StatusDot } from './StatusDot';
 import { shouldShowHomeConnectionStatus } from './homeConnectionStatus';
+import { ProviderUsageStrip } from './ProviderUsageStrip';
 
 const statusLabels = {
     connected: 'status.connected',
@@ -35,7 +36,7 @@ export const HomeHeaderTitle = React.memo(function HomeHeaderTitle({ title, subt
                                 {t(statusLabels[status])}
                             </Text>
                         </View>
-                    ) : null}
+                    ) : <ProviderUsageStrip />}
                 </View>
             </View>
         </View>

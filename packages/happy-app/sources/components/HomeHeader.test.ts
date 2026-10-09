@@ -115,6 +115,10 @@ vi.mock('./ShortcutHints', () => ({
     useShortcutHints: () => ({ visible: false }),
 }));
 vi.mock('./StatusDot', () => ({ StatusDot: () => null }));
+vi.mock('./ProviderUsageStrip', async () => {
+    const ReactModule = await import('react');
+    return { ProviderUsageStrip: () => ReactModule.createElement('ProviderUsageStrip') };
+});
 
 import { HomeHeader, HomeHeaderNotAuth } from './HomeHeader';
 import { HomeHeaderTitle } from './HomeHeaderTitle';
@@ -194,13 +198,13 @@ describe('HomeHeader', () => {
 });
 
 describe('home header connection status', () => {
-    it('keeps an empty subtitle slot when connected, without a fake status label', () => {
+    it('fills the subtitle slot with provider usage when connected, without a fake status label', () => {
         socketStatus.status = 'connected';
 
         const title = renderHomeHeaderTitle(React.createElement(HomeHeader));
 
         const slot = title.root.findAllByType('View' as any).find((node: any) => node.props.testID === 'home-header-subtitle-slot');
-        expect(slot.children).toHaveLength(0);
+        expect(slot.findAllByType('ProviderUsageStrip' as any)).toHaveLength(1);
         expect(slot.props.style).toMatchObject({ position: 'absolute', top: '100%', minHeight: 16 });
         expect(title.root.findAllByType('Text' as any)).toHaveLength(1);
     });
@@ -212,6 +216,7 @@ describe('home header connection status', () => {
 
         expect(title.root.findAllByType('Text' as any)).toHaveLength(2);
         expect(title.root.findAllByType('Text' as any)[1].props.children).toBe(`status.${status}`);
+        expect(title.root.findAllByType('ProviderUsageStrip' as any)).toHaveLength(0);
     });
 
     it('preserves a custom subtitle when the socket is connected', () => {
