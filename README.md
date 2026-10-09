@@ -118,7 +118,7 @@ SETUP
 
 For startup at boot **without logging in**, optionally run `loginctl enable-linger "$USER"` (your system may require administrator approval). This keeps your user services running after logout too; only enable it if that is what you want.
 
-After a CLI rebuild: `systemctl --user restart happy-omp-daemon.service`. Logs: `journalctl --user -u happy-omp-daemon.service`. Disable autostart: `systemctl --user disable --now happy-omp-daemon.service`.
+When the CLI is rebuilt, the daemon notices and exits with code 75 so systemd restarts it on the new build (this relies on `Restart=on-failure` or `Restart=always`). To restart it by hand: `systemctl --user restart happy-omp-daemon.service`. Logs: `journalctl --user -u happy-omp-daemon.service`. Disable autostart: `systemctl --user disable --now happy-omp-daemon.service`.
 
 #### macOS (LaunchAgent)
 

@@ -42,6 +42,7 @@ import {
 import { startHappyTerminalDaemon } from './happyTerminalBoot';
 import { appendDaemonSpawnModeArgs, buildDaemonAgentLaunchArgs, buildOmpTmuxSpawn, type DaemonSpawnAgent, shouldForwardDaemonPermissionMode } from './spawnModeArgs';
 import { hasPersistedProcessConflict, isPidAlive, machineBootTimeMs } from './sessionLiveness';
+import { isRunningAsSystemdService, SYSTEMD_RESTART_EXIT_CODE } from './systemdSupervision';
 
 const execFileAsync = promisify(execFile);
 
@@ -1148,6 +1149,14 @@ export async function startDaemon(): Promise<void> {
         await cleanupDaemonState();
         await releaseDaemonLock(daemonLockHandle);
         await stopCaffeinate();
+
+        // Under a systemd unit, a detached successor dies with the unit's cgroup
+        // the moment we exit, and an exit 0 does not trigger Restart=on-failure.
+        // Hand the restart to systemd instead.
+        if (isRunningAsSystemdService()) {
+          logger.debug(`[DAEMON RUN] Running under systemd, exiting with ${SYSTEMD_RESTART_EXIT_CODE} so the unit restarts the new daemon`);
+          process.exit(SYSTEMD_RESTART_EXIT_CODE);
+        }
 
         try {
           spawnHappyCLI(['daemon', 'start'], {
