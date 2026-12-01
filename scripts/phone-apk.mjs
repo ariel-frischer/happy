@@ -192,7 +192,8 @@ async function buildLocally() {
         const app = join(worktree, 'packages/happy-app');
         capped('install', worktree, 'pnpm', ['install', '--frozen-lockfile', '--prefer-offline']);
         capped('prebuild', app, 'node', ['../../node_modules/expo/bin/cli', 'prebuild', '--platform', 'android', '--no-install']);
-        capped('gradle', join(app, 'android'), './gradlew', [
+        // systemd-run resolves a relative executable against its own cwd, not --working-directory.
+        capped('gradle', join(app, 'android'), join(app, 'android/gradlew'), [
             'assembleRelease', '-PreactNativeArchitectures=arm64-v8a',
             '-Dorg.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g',
             // Compile Kotlin inside Gradle instead of a separate daemon JVM.
