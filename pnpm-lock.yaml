@@ -159,8 +159,8 @@ importers:
         specifier: ^2.9.0
         version: 2.12.0(@livekit/react-native-webrtc@137.0.3(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0)))(livekit-client@2.26.0(@types/dom-mediacapture-record@1.0.22))(react-dom@19.2.0(react@19.2.0))(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0))(react@19.2.0)(tslib@2.9.1)
       '@livekit/react-native-expo-plugin':
-        specifier: ^1.0.1
-        version: 1.2.0(@livekit/react-native-webrtc@137.0.3(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0)))(@livekit/react-native@2.12.0(@livekit/react-native-webrtc@137.0.3(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0)))(livekit-client@2.26.0(@types/dom-mediacapture-record@1.0.22))(react-dom@19.2.0(react@19.2.0))(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0))(react@19.2.0)(tslib@2.9.1))(expo@55.0.32)(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0))(react@19.2.0)
+        specifier: 1.0.1
+        version: 1.0.1(@livekit/react-native@2.12.0(@livekit/react-native-webrtc@137.0.3(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0)))(livekit-client@2.26.0(@types/dom-mediacapture-record@1.0.22))(react-dom@19.2.0(react@19.2.0))(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0))(react@19.2.0)(tslib@2.9.1))(expo@55.0.32)(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0))(react@19.2.0)
       '@livekit/react-native-webrtc':
         specifier: ^137.0.0
         version: 137.0.3(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0))
@@ -3836,11 +3836,10 @@ packages:
   '@livekit/protocol@1.54.2':
     resolution: {integrity: sha512-wnzFSGpXhgkKWpzFNIvPkgdPh37L8y+2pyZAE3ohZDX9Z07pePdaKiYnhbpE0juNWyqx92O6wnYLH+W9PnooPA==}
 
-  '@livekit/react-native-expo-plugin@1.2.0':
-    resolution: {integrity: sha512-TPBeveUt/Pq8L8b7BKx77IHW3/kD35Ho1mDRIYcVmHrQ0XllpiCTSAlbY4rJCAKcCZCQ1xK++mGfa5Dm7HrBdg==}
+  '@livekit/react-native-expo-plugin@1.0.1':
+    resolution: {integrity: sha512-CSPjjzgDDlBH1ZyFyaw7/FW2Ql1S51eUkIxv/vjGwVshn+lUD6eQ9VgfUh7ha84itvjXi9X87FvP0XWKn9CiFQ==}
     peerDependencies:
-      '@livekit/react-native': ^3.2.0
-      '@livekit/react-native-webrtc': ^150.2.0
+      '@livekit/react-native': ^2.1.0
       expo: '*'
       react: '*'
       react-native: '*'
@@ -15751,10 +15750,9 @@ snapshots:
     dependencies:
       '@bufbuild/protobuf': 1.10.1
 
-  '@livekit/react-native-expo-plugin@1.2.0(@livekit/react-native-webrtc@137.0.3(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0)))(@livekit/react-native@2.12.0(@livekit/react-native-webrtc@137.0.3(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0)))(livekit-client@2.26.0(@types/dom-mediacapture-record@1.0.22))(react-dom@19.2.0(react@19.2.0))(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0))(react@19.2.0)(tslib@2.9.1))(expo@55.0.32)(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0))(react@19.2.0)':
+  '@livekit/react-native-expo-plugin@1.0.1(@livekit/react-native@2.12.0(@livekit/react-native-webrtc@137.0.3(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0)))(livekit-client@2.26.0(@types/dom-mediacapture-record@1.0.22))(react-dom@19.2.0(react@19.2.0))(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0))(react@19.2.0)(tslib@2.9.1))(expo@55.0.32)(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0))(react@19.2.0)':
     dependencies:
       '@livekit/react-native': 2.12.0(@livekit/react-native-webrtc@137.0.3(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0)))(livekit-client@2.26.0(@types/dom-mediacapture-record@1.0.22))(react-dom@19.2.0(react@19.2.0))(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0))(react@19.2.0)(tslib@2.9.1)
-      '@livekit/react-native-webrtc': 137.0.3(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0))
       expo: 55.0.32(@babel/core@7.29.16)(@expo/dom-webview@55.0.6)(@expo/metro-runtime@55.0.6)(@typescript/typescript6@6.0.2)(expo-router@55.0.18)(react-dom@19.2.0(react@19.2.0))(react-native-webview@13.15.0(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0))(react@19.2.0))(react-native-worklets@0.7.4(@babel/core@7.29.16)(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0))(react@19.2.0))(react-native@0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0))(react@19.2.0)
       react: 19.2.0
       react-native: 0.83.1(@babel/core@7.29.16)(@types/react@19.1.17)(react@19.2.0)
